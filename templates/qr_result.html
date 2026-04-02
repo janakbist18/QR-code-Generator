@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Generate QR Code for Digital Resturent Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand" href="#">QR Code Generator</a>
+        </div>
+
+    </nav>
+
+    {% comment %} qr code form {% endcomment %}
+
+
+        <form action = "{% url 'generate_qr_code' %}" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+
+
+    </form>
+
+    {% comment %} #qr code result {% endcomment %}
+    <div class = "container mt-5 align-items-center text-center ">
+        <h2>{{ resturent_name }}</h2>
+        <img src="{{ qr_url }}" alt="QR Code" style = "border: 1px solid #000000;">
+
+        <div>
+            <a href = "{{ qr_url }}" class ="btn btn-primary mt-3" download="{{ file_name }}">Download Qr code</a>
+            <br>
+            <small> Thankyou for using our Qr code generating Tool </small>
+        </div>
+
+
+
+
+
+    </div>
+
+  </body>
+</html>
